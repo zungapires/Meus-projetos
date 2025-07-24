@@ -1,0 +1,76 @@
+<!DOCTYPE html> <!-- Declara o tipo de documento HTML5 -->
+<html lang="pt"> <!-- Define o idioma da página como português -->
+<head>
+    <meta charset="UTF-8"> <!-- Define a codificação de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade -->
+    <title>Barra de Navegação Simples</title> <!-- Título da página -->
+    <style>
+        /* Estilos gerais do corpo */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f6fa;
+        }
+        /* Estilos da barra de navegação */
+        nav {
+            background: #22223b;
+            padding: 0 32px;
+            box-shadow: 0 2px 8px rgba(34,34,59,0.07);
+        }
+        /* Container da navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        /* Logo da navbar */
+        .navbar-logo {
+            color: #f2e9e4;
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            margin-right: 40px;
+        }
+        /* Links da navbar */
+        .navbar-links {
+            display: flex;
+            gap: 24px;
+        }
+        /* Estilo dos links */
+        .navbar-links a {
+            color: #c9ada7;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 10px 14px;
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+        /* Efeito hover/focus nos links */
+        .navbar-links a:hover,
+        .navbar-links a:focus {
+            background: #4a4e69;
+            color: #f2e9e4;
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <nav>
+        <div class="navbar">
+            <!-- Logo -->
+            <a href="#" class="navbar-logo">Zunga</a>
+            <!-- Links de navegação -->
+            <div class="navbar-links">
+                <a href="#">Início</a>
+                <a href="#">Desafios</a> 
+                <a href="#">Perfil</a>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>
