@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="manipulandooDOM.js"></script>
+    <title>DOM calculadora</title>
+</head>
+<body>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculadora {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            width: 260px;
+        }
+        .display {
+            width: 100%;
+            height: 40px;
+            font-size: 1.5em;
+            text-align: right;
+            margin-bottom: 10px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        button {
+            padding: 15px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            background: #e0e0e0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #d0d0d0;
+        }
+        .igual {
+            background: #4caf50;
+            color: #fff;
+        }
+        .igual:hover {
+            background: #43a047;
+        }
+    </style>
+    <div class="calculadora">
+    
+           
+    
+        <input type="text" class="display" id="display" disabled placeholder="Resultado" title="Campo de resultado da calculadora">
+        <div class="botoes">
+          <button onclick="limpar()">C</button>
+            <button onclick ="adicionar ('7')">7</button>
+            <button onclick="adicionar ('8')">8</button>
+            <button onclick="adicionar ('9')">9</button>
+            <button onclick="adicionar ('/')">/</button>
+            <button onclick="adicionar ('4')">4</button>
+            <button onclick="adicionar ('5')">5</button>
+            <button onclick="adicionar ('6')">6</button>
+            <button onclick="adicionar ('*')">*</button>
+            <button onclick="adicionar ('1')">1</button>
+            <button onclick="adicionar ('2')">2</button>
+            <button onclick="adicionar ('3')">3</button>
+            <button onclick="adicionar ('-')">-</button>
+            <button onclick="adicionar ('0')">0</button>
+            <button onclick="adicionar ('.')">.</button>
+            <button onclick="calcular ()">=</button>
+             <button onclick="adicionar('+')">+</button>
+        
+
+    
+        </div>
+    </div>
+
+    <script>
+
+    const display = document.getElementById('display');
+
+    function adicionar(valor) {
+        display.value += valor;
+    }
+
+    function limpar() {
+        display.value = '';
+    }
+
+    function calcular() {
+
+        try {
+      
+            let expressao = display.value;
+
+        // Validar se o resultado é um número válido
+        if ( !/^[0-9+\-*/.]+$/.test(expressao) ) {
+            display.value = 'Erro';
+            return;
+        }
+
+       let resultado = Function('"use strict"; return (' + expressao + ')')();
+
+
+        display.value = resultado;
+        } catch {
+            display.value = 'Erro';
+        }
+
+    }
+
+    </script>
+   
+    
+</body>
+
+</html>
